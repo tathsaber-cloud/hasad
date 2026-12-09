@@ -1,0 +1,80 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ابحث في إعلانات حصاد بالمحصول أو المحافظة أو نوع الإعلان.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حصاد">
+<meta property="og:title" content="بحث — حصاد">
+<meta property="og:description" content="ابحث في إعلانات حصاد بالمحصول أو المحافظة أو نوع الإعلان.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="img-cat-crops.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#2e7d32">
+<title>بحث — حصاد</title>
+<link rel="stylesheet" href="style.css?v=20261209a">
+<script src="app.js?v=20261209a" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="back" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>رجوع</a>
+    <div class="head-actions"><a class="round" href="search.html" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></a><a class="pill-btn" href="add.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>إعلانك</a></div>
+  </header>
+
+  <nav class="sitenav"><a href="index.html">الرئيسية</a><a href="index.html#cats">الأقسام</a><a href="traders.html">الإعلانات</a><a href="engineers.html">المهندسين</a><a href="partners.html">شركاء</a><a href="about.html">عن الموقع</a></nav>
+
+  <div class="page-head">
+    <h1>بحث في الإعلانات</h1>
+    <p>اكتب اسم محصول أو تاجر أو محافظة — النتايج بتتفلتر وانت بتكتب</p>
+  </div>
+
+  <div class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><b>بحث</b></div>
+
+  <section class="sec" style="padding-top:12px">
+    <div class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input class="input" id="q" placeholder="بتدور على إيه؟ مثلاً: قمح، سماد، جرار، البحيرة"></div>
+    <div class="sec-head" style="margin:14px 0 9px"><div class="sub" id="scount">كل الإعلانات</div></div>
+    <div class="list" id="results"></div>
+    <div class="empty" id="noresults" style="display:none">مفيش نتايج للبحث ده — جرّب كلمة تانية زي «قمح» أو «البحيرة».</div>
+  </section>
+
+  <script>
+  var DATA=[];
+  (function(){
+    var q=document.getElementById('q'), box=document.getElementById('results'),
+        cnt=document.getElementById('scount'), none=document.getElementById('noresults');
+    function card(c){
+      return '<a class="card" href="'+c.h+'"><div class="card-top"><h3>'+c.t+'</h3>'+(c.b?'<span class="badge">'+c.b+'</span>':'')+'</div>'+
+        '<div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>'+c.g+'</span></div>'+
+        (c.p?'<div class="price"><b>'+c.p.toLocaleString('en-US')+'</b> جنيه</div>':'')+
+        '<div class="foot"><span class="go">التفاصيل ←</span></div></a>';
+    }
+    function render(){
+      var v=(q.value||'').trim();
+      var rows=DATA.filter(function(c){
+        if(!v) return true;
+        return (c.t+' '+c.g+' '+c.b+' '+c.s).toLowerCase().indexOf(v.toLowerCase())>-1;
+      });
+      box.innerHTML=rows.map(card).join('');
+      none.style.display=rows.length?'none':'block';
+      cnt.textContent=v?(rows.length+' نتيجة لـ «'+v+'»'):('كل الإعلانات ('+rows.length+')');
+    }
+    fetch('data/listings.json').then(function(r){return r.json()}).then(function(d){DATA=d||[];render();}).catch(function(){render();});
+    q.addEventListener('input',render);
+    var m=location.search.match(/[?&]q=([^&]*)/);
+    if(m){ q.value=decodeURIComponent(m[1].replace(/\+/g,' ')); }
+    render();
+  })();
+  </script>
+
+  <div class="foot-wrap">
+    <div class="owner"><span class="leaf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 13c0-3.3 2.2-6.5 6.5-6.5C18.5 10 15.3 13 12 13z"/><path d="M12 16.5C12 13.2 9.8 10 5.5 10 5.5 13.3 8.7 16.5 12 16.5z"/></svg></span><b>النحال للاستشارات الزراعية</b><span>الموقع بيشغله النحال للاستشارات الزراعية</span></div>
+    <div class="fl"><a href="index.html#cats">الأقسام</a><a href="my-listings.html">إعلاناتي</a><a href="about.html">عن الموقع</a><a href="partners.html">شركاء</a><a href="add.html">ضيف إعلانك</a></div>
+    <div class="cr">© 2026 النحال للاستشارات الزراعية</div>
+  </div>
+<nav class="tabs"><div class="inner"><a class="tab" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1v-9.5z"/></svg><span>الرئيسية</span></a><a class="tab on" href="index.html#cats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>الأقسام</span></a><a class="tab" href="my-listings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4-5.4 7.5-5.4S18.2 16.4 19.5 20"/></svg><span>إعلاناتي</span></a><a class="tab" href="add.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>ضيف إعلانك</span></a></div></nav>
+</div>
+</body>
+</html>

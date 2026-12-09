@@ -1,0 +1,260 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="انشر إعلانك على حصاد مجانًا — اكتب التفاصيل وابعت الصور على واتساب، والإعلان يوصل للمزارعين والتجار.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="حصاد">
+<meta property="og:title" content="ضيف إعلانك — حصاد">
+<meta property="og:description" content="انشر إعلانك على حصاد مجانًا — اكتب التفاصيل وابعت الصور على واتساب، والإعلان يوصل للمزارعين والتجار.">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="img-cat-crops.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#2e7d32">
+<title>ضيف إعلانك — حصاد</title>
+<link rel="stylesheet" href="style.css?v=20261209a">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="back" href="index.html">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      رجوع
+    </a>
+    <div class="brand"><span class="mark" style="font-size:20px">حصاد</span></div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>ضيف إعلانك</h1>
+      <p>الإعلان بيوصلك لكل مزارع وتاجر في محافظتك — ببلاش في البداية</p>
+    </div>
+
+    <form class="form" id="addform" novalidate>
+
+      <div class="field">
+        <label>نوع الإعلان</label>
+        <div class="types">
+          <div class="type on">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21V9"/><path d="M12 12c0-3 2-6 6-6 0 4-3 6-6 6z"/><path d="M12 15c0-3-2-6-6-6 0 4 3 6 6 6z"/></svg>
+            تجار المحاصيل
+          </div>
+          <div class="type">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="16" r="3"/><circle cx="18" cy="17" r="2"/><path d="M4 13V8h5l3 5h4"/></svg>
+            جرارات ومعدات
+          </div>
+          <div class="type">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+            أسمدة ومبيدات
+          </div>
+          <div class="type">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6"/><path d="M12 14c0-4 2.5-7 6-7 0 5-3.5 7-6 7z"/><path d="M12 14c0-4-2.5-7-6-7 0 5 3.5 7 6 7z"/></svg>
+            بذور وشتلات
+          </div>
+          <div class="type">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.2"/><path d="M5 20c1.2-3.4 3.6-5.1 7-5.1s5.8 1.7 7 5.1"/></svg>
+            مهندس زراعي
+          </div>
+          <div class="type">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8h5l1 4H8l1-4z"/><path d="M10 8V5h3v3"/><path d="M8 12v7a2 2 0 002 2h3a2 2 0 002-2v-7"/><path d="M17 6l2-1M18 9h2M17 12l2 1"/></svg>
+            شركة مبيدات
+          </div>
+          <div class="type">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1 11H5L4 9z"/><path d="M8 9V6.5A4 4 0 0112 3a4 4 0 014 3.5V9"/></svg>
+            محل مستلزمات
+          </div>
+          <div class="type">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6.2 6.6 6.2 10.6A6.2 6.2 0 0112 20a6.2 6.2 0 01-6.2-6.4C5.8 9.6 12 3 12 3z"/></svg>
+            أنظمة الري
+          </div>
+        
+        <p class="err" id="e-type">اختار نوع الإعلان الأول</p>
+      </div>
+
+      <div class="field">
+        <label>التفاصيل اللي بتفرق <em>(حسب نوع الإعلان)</em></label>
+        <textarea class="input details" id="f-details" rows="2" placeholder="بتشتري إيه وبكام؟"></textarea>
+      </div>
+
+      <div class="field">
+        <label>الاسم <em>(اسمك أو اسم الشغل)</em></label>
+        <input class="input" id="f-name" placeholder="مثلاً: تاجر محاصيل - البحيرة">
+        <p class="err" id="e-name">اكتب اسمك أو اسم الشغل</p>
+      </div>
+
+      <div class="field">
+        <label>المحافظة</label>
+        <select id="f-gov">
+          <option value="">اختار المحافظة</option>
+          <option>البحيرة</option>
+          <option>الشرقية</option>
+          <option>الدقهلية</option>
+          <option>كفر الشيخ</option>
+          <option>المنوفية</option>
+          <option>المنيا</option>
+          <option>الفيوم</option>
+          <option>أسيوط</option>
+          <option>محافظة تانية</option>
+        </select>
+        <p class="err" id="e-gov">اختار المحافظة</p>
+      </div>
+
+      <div class="field">
+        <label>الرقم <em>(اللي الناس هتكلمك عليه)</em></label>
+        <input class="input" id="f-phone" placeholder="01xxxxxxxxx" inputmode="numeric" style="direction:ltr;text-align:right">
+        <p class="err" id="e-phone">اكتب رقم موبايل صح (11 رقم يبدأ بـ 01)</p>
+      </div>
+
+      <div class="field">
+        <label>وصف قصير <em>(اكتب اللي بتشتريه أو بتبيعه والسعر)</em></label>
+        <textarea id="f-desc" placeholder="مثلاً: بنشتري قمح وذرة من المزارع، من 20 طن وطالع، السعر حسب الرطوبة."></textarea>
+      </div>
+
+      <div class="field">
+        <label>صور <em>(اختياري · لحد 6 صور)</em></label>
+        <label class="upload" for="f-photos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l4.5-4.5a2 2 0 012.8 0L20 19"/></svg>
+          <b>ارفع صور</b>
+          <span>من 1 لـ 6 صور، من الموبايل</span>
+        </label>
+        <input type="file" id="f-photos" accept="image/*" multiple hidden>
+        <div class="picked" id="f-thumbs"></div>
+        <div class="picked-count" id="f-count">0 من 6</div>
+        <p class="hint" style="text-align:right;margin:8px 0 0">الصور هتتبعت مع الرسالة على واتساب — تقدر تختارهم هنا وتشوفهم، وبعدين تبعتهم في نفس المحادثة.</p>
+      </div>
+
+<p class="hint" style="text-align:right;margin-top:8px;margin-bottom:18px">أول 3 صور بتظهر في الكارت، والباقي في صفحة الإعلان.</p>
+
+      <button class="btn" type="submit" id="f-send">ابعت الإعلان على واتساب</button>
+      <p class="hint">بنراجع كل إعلان قبل ما ينشر، عشان نمنع الأرقام الغلط.<br>مش هيتنشر قبل ما نتأكد من الرقم.</p>
+
+    </form>
+  </main>
+
+  <nav class="tabs">
+    <div class="inner">
+      <a class="tab" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1v-8z"/></svg>
+        الرئيسية
+      </a>
+      <a class="tab" href="traders.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+        الأقسام
+      </a>
+      <a class="tab" href="my-listings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        إعلاناتي
+      </a>
+      <a class="tab on" href="add.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>
+        ضيف إعلانك
+      </a>
+    </div>
+  </nav>
+</div>
+<script>
+(function(){
+  var WA = '201055617021';
+  var map = {
+    "تجار المحاصيل":"بتشتري إيه وبكام؟",
+    "جرارات ومعدات":"نوع المعدة وحالتها وسعرها",
+    "أسمدة ومبيدات":"المنتج والكمية والسعر",
+    "بذور وشتلات":"الصنف والكمية والسعر",
+    "مهندس زراعي":"تخصصك وسعر الاستشارة",
+    "شركة مبيدات":"منتجاتك",
+    "محل مستلزمات":"بتوّرد إيه؟",
+    "أنظمة الري":"نوع النظام والسعر"
+  };
+  var chips = [].slice.call(document.querySelectorAll('.type'));
+  var details = document.getElementById('f-details');
+  var picked = null;
+  chips.forEach(function(c){
+    c.setAttribute('role','button');
+    c.setAttribute('tabindex','0');
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      picked = c;
+      details.placeholder = map[(c.textContent||'').trim()] || 'اكتب أهم التفاصيل';
+      document.getElementById('e-type').style.display = 'none';
+    });
+  });
+
+  var input = document.getElementById('f-photos');
+  var thumbs = document.getElementById('f-thumbs');
+  var count = document.getElementById('f-count');
+  var files = [];
+
+  function render(){
+    thumbs.innerHTML = '';
+    files.forEach(function(f, i){
+      var w = document.createElement('div');
+      w.className = 'thumb';
+      var img = document.createElement('img');
+      img.src = URL.createObjectURL(f);
+      img.alt = f.name;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rm';
+      b.textContent = '×';
+      b.setAttribute('aria-label', 'شيل الصورة');
+      b.addEventListener('click', function(){ files.splice(i,1); render(); });
+      w.appendChild(img); w.appendChild(b); thumbs.appendChild(w);
+    });
+    count.textContent = files.length + ' من 6';
+  }
+
+  input.addEventListener('change', function(){
+    var list = [].slice.call(input.files || []);
+    for (var i = 0; i < list.length && files.length < 6; i++) files.push(list[i]);
+    input.value = '';
+    render();
+  });
+
+  function photoLine(n){
+    if (n === 0) return 'مفيش صور معايا';
+    if (n === 1) return 'معايا صورة واحدة هبعتهالك هنا';
+    if (n === 2) return 'معايا صورتين هبعتهالك هنا';
+    return 'معايا ' + n + ' صور هبعتهالك هنا';
+  }
+
+  function setErr(id, on){
+    document.getElementById(id).style.display = on ? 'block' : 'none';
+    return on;
+  }
+
+  document.getElementById('addform').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = document.getElementById('f-name').value.trim();
+    var gov = document.getElementById('f-gov').value;
+    var phone = document.getElementById('f-phone').value.replace(/[^0-9]/g,'');
+    var desc = document.getElementById('f-desc').value.trim();
+    var det = details.value.trim();
+    var bad = false;
+    bad = setErr('e-type', !picked) || bad;
+    bad = setErr('e-name', name.length < 2) || bad;
+    bad = setErr('e-gov', !gov) || bad;
+    bad = setErr('e-phone', !/^01[0-9]{9}$/.test(phone)) || bad;
+    if (bad) {
+      var first = document.querySelector('.err[style*="block"]');
+      if (first) first.scrollIntoView({block:'center'});
+      return;
+    }
+    var lines = [
+      'إعلان جديد على حصاد (نسخة تجريبية)',
+      'نوع الإعلان: ' + picked.textContent.trim(),
+      'التفاصيل: ' + (det || '-'),
+      'الاسم: ' + name,
+      'المحافظة: ' + gov,
+      'الرقم: ' + phone,
+      'الوصف: ' + (desc || '-'),
+      photoLine(files.length)
+    ];
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+  });
+})();
+</script>
+</body>
+</html>

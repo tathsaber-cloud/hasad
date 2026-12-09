@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tathsaber-cloud.github.io/hasad/sitemap.xml
