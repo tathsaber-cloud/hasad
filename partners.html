@@ -87,7 +87,7 @@
       else { el.style.borderColor=''; vals.push(label+': '+v); }
     }
     if(bad){ return; }
-    var msg=['طلب شراكة مع حصاد (نسخة تجريبية)'].concat(vals).join('\n');
+    var msg=['طلب شراكة مع حصاد'].concat(vals).join('\n');
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
   });
 })();

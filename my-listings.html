@@ -34,18 +34,72 @@
   <main>
     <div class="page-head">
     <h1>إعلاناتي</h1>
-    <p>حسابك وإعلاناتك هيتفعّلوا لما الموقع يبقى حقيقي</p>
+    <p>اكتب رقم التليفون اللي أضفت بيه الإعلان، وهتشوف إعلاناتك وحالتها.</p>
   </div>
 
 <section class="sec" style="padding-top:12px">
-    <div class="notice">
-      <span class="ni">⚠️</span>
-      <b>الحسابات والتسجيل هيتفعّلوا لما الموقع يبقى حقيقي</b>
-      <p>دي نسخة تجريبية ساكنة (من غير سيرفر)، فمفيش حسابات ولا بيانات بتتحفظ. دلوقتي كل حاجة بتتم على واتساب مع فريق النحال — أول ما الموقع الحقيقي يشتغل، الحساب ده هيتفعّل تلقائيًا.</p>
-    </div>
-    <a class="wa-btn" href="https://wa.me/201055617021?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AC%D9%84%20%D8%B9%D9%84%D9%89%20%D8%AD%D8%B5%D8%A7%D8%AF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5a7.5 7.5 0 01-11 6.7L4 21l1.8-4.6A7.5 7.5 0 1120 12.5z"/></svg><span dir="ltr">0105 561 7021</span></a>
-    <a class="btn line" style="display:block;text-align:center;margin-top:10px" href="index.html#cats">اتفرج على الأقسام</a>
+    <form id="myform" style="display:flex;gap:8px;flex-wrap:wrap">
+      <input id="f-phone" type="tel" inputmode="numeric" maxlength="11" placeholder="01xxxxxxxxx"
+        style="flex:1;min-width:170px;padding:12px 14px;border:1px solid #cfe0cf;border-radius:12px;font:inherit;background:#fff">
+      <button class="btn" type="submit" style="padding:12px 18px">اعرض إعلاناتي</button>
+    </form>
+    <p id="e-phone" style="display:none;color:#b3261e;font-size:13px;margin:8px 0 0">اكتب رقم صحيح: 11 رقم ويبدأ بـ01</p>
+    <div id="out" style="margin-top:14px"></div>
   </section>
+
+  <script>
+  (function(){
+    var WA = '201055617021';
+    var form = document.getElementById('myform');
+    var inp  = document.getElementById('f-phone');
+    var out  = document.getElementById('out');
+    var err  = document.getElementById('e-phone');
+
+    function esc(v){
+      return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){
+        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+      });
+    }
+    function statusOf(st){
+      if (st === 'منشور') return {t:'منشور على الموقع', c:'#1b5e20', b:'#e8f5e9'};
+      if (st === 'مرفوض') return {t:'مرفوض', c:'#b3261e', b:'#fdecea'};
+      return {t:'منتظر — هيتراجع', c:'#8a6d00', b:'#fff8e1'};
+    }
+    function row(l){
+      var s = statusOf(l.status);
+      var title = [l.type, l.details].filter(Boolean).join(' — ') || 'إعلان';
+      var msg = encodeURIComponent('بخصوص إعلاني على حصاد: ' + title + ' (رقم الإعلان ' + l.id + ') — عايز أعدّل أو أحذف.');
+      return '<div style="border:1px solid #dbe7db;border-radius:14px;padding:12px;margin-bottom:10px;background:#fff">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
+        +   '<b style="font-size:15px;line-height:1.5">' + esc(title) + '</b>'
+        +   '<span style="background:' + s.b + ';color:' + s.c + ';border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap">' + s.t + '</span>'
+        + '</div>'
+        + '<div style="color:#5a6b5a;font-size:13px;margin-top:6px">' + esc(l.gov) + ' • ' + esc(l.phone) + (l.date ? ' • ' + esc(l.date) : '') + '</div>'
+        + (l.price ? '<div style="color:#2e7d32;font-weight:800;margin-top:6px">' + esc(l.price) + ' ' + esc(l.unit || '') + '</div>' : '')
+        + '<a class="btn line" style="display:block;text-align:center;margin-top:10px" href="https://wa.me/' + WA + '?text=' + msg + '">كلمنا على واتساب للتعديل أو الحذف</a>'
+        + '</div>';
+    }
+    function show(html){ out.innerHTML = html; }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var phone = (inp.value || '').replace(/\D/g, '');
+      if (!/^01[0-9]{9}$/.test(phone)) { err.style.display = 'block'; show(''); return; }
+      err.style.display = 'none';
+      show('<p style="color:#5a6b5a;font-size:14px">بندوّر على إعلاناتك…</p>');
+      if (!(window.Hasad && window.Hasad.has())) { show('<p style="color:#b3261e">المخزن مش متاح دلوقتي، جرب تاني.</p>'); return; }
+      window.Hasad.mine(phone).then(function(list){
+        if (!list.length) {
+          show('<div class="notice" style="background:#fff8e1;border-color:#f0dfa8"><b>مفيش إعلانات بالرقم ده</b>'
+            + '<p>تقدر تضيف إعلانك دلوقتي وهو هيتعرض على الموقع بعد المراجعة.</p>'
+            + '<a class="btn" href="add.html" style="display:inline-block;margin-top:8px">ضيف إعلانك</a></div>');
+          return;
+        }
+        show(list.map(row).join(''));
+      });
+    });
+  })();
+  </script>
 
   </main>
 

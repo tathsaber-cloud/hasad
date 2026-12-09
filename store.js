@@ -19,6 +19,13 @@ window.Hasad = (function(){
         .then(function(r){ return r.json(); })
         .then(function(d){ if(!d || !d.ok) throw new Error('submit failed'); return d; });
     },
+    /* إعلانات صاحب رقم معيّن (بحالتها) */
+    mine: function(phone){
+      if(!base) return Promise.resolve([]);
+      return getJSON(base + '/api/mine?phone=' + encodeURIComponent(phone))
+        .then(function(d){ return (d && d.listings) || []; })
+        .catch(function(){ return []; });
+    },
     /* الإدارة: كل الإعلانات */
     adminList: function(key){
       return getJSON(base + '/admin?k=' + encodeURIComponent(key))
