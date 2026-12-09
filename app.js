@@ -133,3 +133,9 @@
   bar.parentNode.insertBefore(wrap, empty);
   apply();
 })();
+
+/* show the section's empty state when there are no published listings */
+(function(){
+  var e=document.getElementById('empty');
+  if(e && !document.querySelector('a.card')) e.style.display='block';
+})();
