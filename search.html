@@ -48,10 +48,14 @@
     var q=document.getElementById('q'), box=document.getElementById('results'),
         cnt=document.getElementById('scount'), none=document.getElementById('noresults');
     function card(c){
-      return '<a class="card" href="'+c.h+'"><div class="card-top"><h3>'+c.t+'</h3>'+(c.b?'<span class="badge">'+c.b+'</span>':'')+'</div>'+
+      var own = (window.Hasad && window.Hasad.own) ? window.Hasad.own.get(c.id) : null;
+      var bar = own ? '<div class="ownerbar">'
+        + '<a class="obtn" href="manage.html?id=' + encodeURIComponent(c.id) + '&t=' + encodeURIComponent(own.t) + '">تعديل إعلانك</a>'
+        + '<button class="obtn del" type="button" data-own-del="' + c.id + '">حذف إعلانك</button></div>' : '';
+      return '<div class="cardwrap" data-id="' + c.id + '"><a class="card" href="listing.html?id=' + encodeURIComponent(c.id) + '"><div class="card-top"><h3>'+c.t+'</h3>'+(c.b?'<span class="badge">'+c.b+'</span>':'')+'</div>'+
         '<div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>'+c.g+'</span></div>'+
         (c.p?'<div class="price"><b>'+c.p.toLocaleString('en-US')+'</b> جنيه</div>':'')+
-        '<div class="foot"><span class="go">التفاصيل ←</span></div></a>';
+        '<div class="foot"><span class="go">التفاصيل ←</span></div></a>' + bar + '</div>';
     }
     function render(){
       var v=(q.value||'').trim();
@@ -66,8 +70,8 @@
     function load(){
       window.Hasad.published().then(function(all){
         DATA=(all||[]).map(function(l){
-          return {t:(l.details||l.type||''), g:(l.gov||'')+(l.name?(' — '+l.name):''), p:(Number(l.price)||0),
-                  b:(l.type||''), h:('https://wa.me/2'+String(l.phone||'').replace(/[^0-9]/g,'')), s:(l.type||'')};
+          return {id:l.id, t:(l.details||l.type||''), g:(l.gov||'')+(l.name?(' — '+l.name):''), p:(Number(l.price)||0),
+                  b:(l.type||''), s:(l.type||'')};
         });
         render();
       }).catch(function(){ render(); });
