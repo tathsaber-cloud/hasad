@@ -257,8 +257,29 @@
     if (window.Hasad && window.Hasad.has()) {
       var item = {type:picked.textContent.trim(), details:det, name:name, gov:gov,
                   phone:phone, desc:desc, price:'', unit:'', photos:[]};
-      window.Hasad.submit(item).then(function(){
-        document.getElementById('addform').innerHTML = '<div class="notice" style="background:#e8f5e9;border-color:#bfe0c2"><b style="color:#1b5e20">إعلانك وصل</b><p style="color:#2e5b31">إعلانك هيتراجع، وهينشر على الموقع بعد الموافقة. الصور ابعتها على واتساب وبتنزل مع الإعلان.</p><a class="btn" href="https://wa.me/' + WA + '" style="display:inline-block;margin-top:8px">ابعت الصور على واتساب</a></div>';
+      window.Hasad.submit(item).then(function(res){
+        if (res && res.id && res.token && window.Hasad.own) window.Hasad.own.add(res.id, res.token);
+        var mlink = '';
+        if (res && res.id && res.token) {
+          mlink = location.href.replace(/add\.html.*$/, '') + 'manage.html?id=' + encodeURIComponent(res.id) + '&t=' + encodeURIComponent(res.token);
+        }
+        var html = '<div class="notice" style="background:#e8f5e9;border-color:#bfe0c2"><b style="color:#1b5e20">إعلانك وصل</b>'
+          + '<p style="color:#2e5b31">إعلانك هيتراجع، وهينشر على الموقع بعد الموافقة.</p>';
+        if (mlink) {
+          html += '<p style="color:#2e5b31;margin-top:10px">لينك إدارة إعلانك:</p>'
+            + '<input id="mlink" class="input" readonly value="' + mlink.replace(/&/g,'&amp;').replace(/"/g,'&quot;') + '" style="direction:ltr;font-size:12px;margin-bottom:8px">'
+            + '<button type="button" class="btn" id="copy-mlink" style="display:inline-block;margin-bottom:8px">انسخ اللينك</button>'
+            + '<p style="color:#2e5b31;font-size:13px;line-height:1.7">احتفظ باللينك ده، منه تقدر تعدّل إعلانك أو تحذفه في أي وقت.</p>';
+        }
+        html += '<a class="btn" href="https://wa.me/' + WA + '" style="display:inline-block;margin-top:8px">ابعت الصور على واتساب</a></div>';
+        document.getElementById('addform').innerHTML = html;
+        var cp = document.getElementById('copy-mlink');
+        if (cp) cp.addEventListener('click', function(){
+          var el = document.getElementById('mlink');
+          if (navigator.clipboard) navigator.clipboard.writeText(el.value);
+          el.select();
+          cp.textContent = 'اتنسخ ✓';
+        });
         window.scrollTo({top:0, behavior:'smooth'});
       }).catch(function(){
         window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');

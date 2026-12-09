@@ -69,7 +69,7 @@
       var s = statusOf(l.status);
       var title = [l.type, l.details].filter(Boolean).join(' — ') || 'إعلان';
       var msg = encodeURIComponent('بخصوص إعلاني على حصاد: ' + title + ' (رقم الإعلان ' + l.id + ') — عايز أعدّل أو أحذف.');
-      return '<div style="border:1px solid #dbe7db;border-radius:14px;padding:12px;margin-bottom:10px;background:#fff">'
+      return '<div data-card="' + esc(l.id) + '" style="border:1px solid #dbe7db;border-radius:14px;padding:12px;margin-bottom:10px;background:#fff">'
         + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
         +   '<b style="font-size:15px;line-height:1.5">' + esc(title) + '</b>'
         +   '<span style="background:' + s.b + ';color:' + s.c + ';border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap">' + s.t + '</span>'
@@ -77,8 +77,32 @@
         + '<div style="color:#5a6b5a;font-size:13px;margin-top:6px">' + esc(l.gov) + ' • ' + esc(l.phone) + (l.date ? ' • ' + esc(l.date) : '') + '</div>'
         + (l.price ? '<div style="color:#2e7d32;font-weight:800;margin-top:6px">' + esc(l.price) + ' ' + esc(l.unit || '') + '</div>' : '')
         + '<a style="display:block;text-align:center;margin-top:12px;padding:11px 14px;border:1.5px solid #2e7d32;border-radius:12px;color:#2e7d32;font-weight:800;text-decoration:none" href="https://wa.me/' + WA + '?text=' + msg + '">كلمنا على واتساب للتعديل أو الحذف</a>'
+        + ownBar(l.id)
         + '</div>';
     }
+    function ownBar(id){
+      var o = (window.Hasad && window.Hasad.own) ? window.Hasad.own.get(id) : null;
+      if (!o) return '';
+      return '<div style="display:flex;gap:8px;margin-top:10px">'
+        + '<a href="manage.html?id=' + encodeURIComponent(id) + '&t=' + encodeURIComponent(o.t) + '" style="flex:1;text-align:center;padding:10px;border:1.5px solid #2e7d32;border-radius:12px;color:#2e7d32;font-weight:800;text-decoration:none">تعديل إعلانك</a>'
+        + '<button type="button" data-own-del="' + esc(id) + '" style="flex:1;padding:10px;border:1.5px solid #b3261e;border-radius:12px;background:#fff;color:#b3261e;font:inherit;font-weight:800;cursor:pointer">حذف إعلانك</button></div>';
+    }
+    out.addEventListener('click', function(ev){
+      var b = ev.target.closest ? ev.target.closest('[data-own-del]') : null;
+      if (!b) return;
+      var id = b.getAttribute('data-own-del');
+      var o = window.Hasad.own.get(id);
+      if (!o) return;
+      if (!window.confirm('تحذف الإعلان نهائيًا؟ مش هينفع ترجّعه.')) return;
+      b.disabled = true;
+      window.Hasad.manageDelete(id, o.t).then(function(d){
+        if (d && d.ok) {
+          window.Hasad.own.drop(id);
+          var c = document.querySelector('[data-card="' + id + '"]');
+          if (c) c.remove();
+        } else { b.disabled = false; alert('مقدرناش نحذف الإعلان دلوقتي، جرّب تاني.'); }
+      }).catch(function(){ b.disabled = false; alert('مقدرناش نحذف الإعلان دلوقتي، جرّب تاني.'); });
+    });
     function show(html){ out.innerHTML = html; }
 
     form.addEventListener('submit', function(e){

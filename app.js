@@ -147,13 +147,39 @@
     var title = l.details || l.type || 'إعلان';
     var badge = l.type ? '<span class="badge">'+esc(l.type)+'</span>' : '';
     var price = (l.price && Number(l.price)>0) ? '<div class="price-row"><span class="price">'+Number(l.price).toLocaleString('en-US')+' <small>جنيه</small></span></div>' : '';
-    var tel = String(l.phone||'').replace(/[^0-9]/g,'');
-    var href = tel ? ('https://wa.me/2'+tel) : 'https://wa.me/201055617021';
-    return '<a class="card" href="'+href+'"><div class="card-top"><h3>'+esc(title)+'</h3>'+badge+'</div>'+
-      '<div class="where"><span>'+esc(l.gov||'')+(l.name?(' — '+esc(l.name)):'')+'</span></div>'+price+
-      '<div class="foot"><span class="go">كلم صاحب الإعلان ←</span></div></a>';
+    var own = (window.Hasad && window.Hasad.own) ? window.Hasad.own.get(l.id) : null;
+    var bar = own ? ownerBar(l.id, own.t) : '';
+    return '<div class="cardwrap" data-id="'+esc(l.id)+'">'
+      + '<a class="card" href="listing.html?id='+encodeURIComponent(l.id)+'"><div class="card-top"><h3>'+esc(title)+'</h3>'+badge+'</div>'
+      + '<div class="where"><span>'+esc(l.gov||'')+(l.name?(' — '+esc(l.name)):'')+'</span></div>'+price
+      + '<div class="foot"><span class="go">شوف التفاصيل ←</span></div></a>'
+      + bar + '</div>';
+  }
+  function ownerBar(id, t){
+    var m = 'manage.html?id=' + encodeURIComponent(id) + '&t=' + encodeURIComponent(t);
+    return '<div class="ownerbar">'
+      + '<a class="obtn" href="'+m+'">تعديل إعلانك</a>'
+      + '<button class="obtn del" type="button" data-own-del="'+esc(id)+'">حذف إعلانك</button></div>';
   }
   window.hasadCard = card;
+
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('[data-own-del]') : null;
+    if (!b) return;
+    ev.preventDefault();
+    var id = b.getAttribute('data-own-del');
+    var own = window.Hasad.own.get(id);
+    if (!own) return;
+    if (!window.confirm('تحذف الإعلان نهائيًا؟ مش هينفع ترجّعه.')) return;
+    b.disabled = true;
+    window.Hasad.manageDelete(id, own.t).then(function(d){
+      if (d && d.ok) {
+        window.Hasad.own.drop(id);
+        var w = document.querySelector('.cardwrap[data-id="'+id+'"]');
+        if (w) w.remove();
+      } else { b.disabled = false; alert('مقدرناش نحذف الإعلان دلوقتي، جرّب تاني.'); }
+    }).catch(function(){ b.disabled = false; alert('مقدرناش نحذف الإعلان دلوقتي، جرّب تاني.'); });
+  });
 
   var sec = document.body.getAttribute('data-section');
   var host = document.getElementById('live-list');
