@@ -139,3 +139,41 @@
   var e=document.getElementById('empty');
   if(e && !document.querySelector('a.card')) e.style.display='block';
 })();
+
+/* ---- load published listings from the sheet (Apps Script) or data/listings.json ---- */
+(function(){
+  var sec=document.body.getAttribute('data-section');
+  var host=document.getElementById('live-list');
+  if(!sec||!host) return;
+  var api=window.HASAD_API||'';
+  var url=api||'data/listings.json';
+  fetch(url).then(function(r){return r.json()}).then(function(d){
+    var arr=(d&&d.listings)||d||[];
+    arr=arr.filter(function(l){ return String(l.s||'')===sec; });
+    if(!arr.length) return;
+    host.innerHTML=arr.map(function(l){
+      var price=l.p?('<div class="price-row"><span class="price">'+Number(l.p).toLocaleString('en-US')+' <small>جنيه</small></span></div>'):'';
+      return '<a class="card" href="'+(l.h||'https://wa.me/201055617021')+'">'+
+        '<div class="card-top"><h3>'+l.t+'</h3>'+(l.b?'<span class="badge">'+l.b+'</span>':'')+'</div>'+
+        '<div class="where"><span>'+l.g+'</span></div>'+price+
+        '<div class="foot"><span class="go">التفاصيل ←</span></div></a>';
+    }).join('');
+    var e=document.getElementById('empty'); if(e) e.style.display='none';
+  }).catch(function(){});
+})();
+
+/* ---- home: latest published listings ---- */
+(function(){
+  var host=document.getElementById('live-index'); if(!host) return;
+  var url=(window.HASAD_API||'')||'data/listings.json';
+  fetch(url).then(function(r){return r.json()}).then(function(d){
+    var arr=((d&&d.listings)||d||[]).slice(0,4);
+    if(!arr.length) return;
+    host.innerHTML=arr.map(function(l){
+      return '<a class="card" href="'+(l.h||'https://wa.me/201055617021')+'"><div class="card-top"><h3>'+l.t+'</h3>'+(l.b?'<span class="badge">'+l.b+'</span>':'')+'</div>'+
+        '<div class="where"><span>'+l.g+'</span></div>'+(l.p?'<div class="price-row"><span class="price">'+Number(l.p).toLocaleString('en-US')+' <small>جنيه</small></span></div>':'')+
+        '<div class="foot"><span class="go">التفاصيل ←</span></div></a>';
+    }).join('');
+    var e=document.getElementById('empty-home'); if(e) e.style.display='none';
+  }).catch(function(){});
+})();

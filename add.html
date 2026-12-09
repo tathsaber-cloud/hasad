@@ -14,6 +14,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#2e7d32">
 <title>ضيف إعلانك — حصاد</title>
 <link rel="stylesheet" href="style.css?v=20261209a">
+<script src="config.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -127,7 +128,7 @@
 
 <p class="hint" style="text-align:right;margin-top:8px;margin-bottom:18px">أول 3 صور بتظهر في الكارت، والباقي في صفحة الإعلان.</p>
 
-      <button class="btn" type="submit" id="f-send">ابعت الإعلان على واتساب</button>
+      <button class="btn" type="submit" id="f-send">انشر إعلانك</button>
       <p class="hint">بنراجع كل إعلان قبل ما ينشر، عشان نمنع الأرقام الغلط.<br>مش هيتنشر قبل ما نتأكد من الرقم.</p>
 
     </form>
@@ -243,7 +244,7 @@
       return;
     }
     var lines = [
-      'إعلان جديد على حصاد (نسخة تجريبية)',
+      'إعلان جديد على حصاد',
       'نوع الإعلان: ' + picked.textContent.trim(),
       'التفاصيل: ' + (det || '-'),
       'الاسم: ' + name,
@@ -252,6 +253,26 @@
       'الوصف: ' + (desc || '-'),
       photoLine(files.length)
     ];
+    var api = window.HASAD_API || '';
+    if (api) {
+      var payload = {type:picked.textContent.trim(), details:det, name:name, gov:gov, phone:phone, desc:desc, photos:[]};
+      var jobs = files.slice(0,6).map(function(f){
+        return new Promise(function(res){
+          var rd = new FileReader();
+          rd.onload = function(){ payload.photos.push({data:String(rd.result).split(',')[1], type:f.type}); res(); };
+          rd.readAsDataURL(f);
+        });
+      });
+      Promise.all(jobs).then(function(){
+        return fetch(api, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)});
+      }).then(function(){
+        document.getElementById('addform').innerHTML = '<div class="notice" style="background:#e8f5e9;border-color:#bfe0c2"><b style="color:#1b5e20">إعلانك وصل</b><p style="color:#2e5b31">إعلانك هيتراجع، وهينشر على الموقع بعد الموافقة. لو محتاج تعدّل حاجة كلمنا على واتساب.</p><a class="btn" href="https://wa.me/' + WA + '" style="display:inline-block;margin-top:8px">كلمنا على واتساب</a></div>';
+        window.scrollTo({top:0, behavior:'smooth'});
+      }).catch(function(){
+        window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+      });
+      return;
+    }
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
   });
 })();
