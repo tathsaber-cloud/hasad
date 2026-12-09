@@ -145,11 +145,10 @@
   var sec=document.body.getAttribute('data-section');
   var host=document.getElementById('live-list');
   if(!sec||!host) return;
-  var api=window.HASAD_API||'';
-  var url=api||'data/listings.json';
-  fetch(url).then(function(r){return r.json()}).then(function(d){
-    var arr=(d&&d.listings)||d||[];
-    arr=arr.filter(function(l){ return String(l.s||'')===sec; });
+  var MAP={traders:['تجار المحاصيل'],tractors:['جرارات ومعدات'],pesticides:['أسمدة ومبيدات','شركات المبيدات'],shops:['محلات ومستلزمات','بذور وشتلات'],ri:['أنظمة الري'],engineers:['مهندسين زراعيين']};
+  var okTypes=MAP[sec]||[];
+  window.Hasad.published().then(function(all){
+    var arr=all.filter(function(l){ return String(l.s||'')===sec || okTypes.indexOf(String(l.type||'').trim())>-1; });
     if(!arr.length) return;
     host.innerHTML=arr.map(function(l){
       var price=l.p?('<div class="price-row"><span class="price">'+Number(l.p).toLocaleString('en-US')+' <small>جنيه</small></span></div>'):'';
@@ -165,9 +164,8 @@
 /* ---- home: latest published listings ---- */
 (function(){
   var host=document.getElementById('live-index'); if(!host) return;
-  var url=(window.HASAD_API||'')||'data/listings.json';
-  fetch(url).then(function(r){return r.json()}).then(function(d){
-    var arr=((d&&d.listings)||d||[]).slice(0,4);
+  window.Hasad.published().then(function(all){
+    var arr=all.slice(0,4);
     if(!arr.length) return;
     host.innerHTML=arr.map(function(l){
       return '<a class="card" href="'+(l.h||'https://wa.me/201055617021')+'"><div class="card-top"><h3>'+l.t+'</h3>'+(l.b?'<span class="badge">'+l.b+'</span>':'')+'</div>'+
