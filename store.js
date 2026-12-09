@@ -1,27 +1,34 @@
-/* حصاد — قراءة وكتابة الإعلانات من مستند JSON واحد */
+/* حصاد — التعامل مع مخزن الإعلانات (Cloudflare Worker أو أي خدمة بنفس المسارات) */
 window.Hasad = (function(){
-  var url = window.HASAD_STORE || '';
-  function norm(d){
-    if(!d) return {listings:[]};
-    if(Array.isArray(d)) return {listings:d};
-    if(Array.isArray(d.listings)) return d;
-    return {listings:[]};
-  }
-  function get(){
-    if(!url) return Promise.resolve({listings:[]});
+  var base = (window.HASAD_STORE || '').replace(/\/+$/, '');
+  function getJSON(url){
     return fetch(url + (url.indexOf('?')>-1?'&':'?') + 't=' + Date.now())
-      .then(function(r){ return r.text(); })
-      .then(function(t){ try { return norm(JSON.parse(t)); } catch(e){ return {listings:[]}; } });
+      .then(function(r){ return r.json(); });
   }
-  function save(doc){
-    if(!url) return Promise.reject(new Error('no store'));
-    return fetch(url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(norm(doc))})
-      .then(function(r){ if(!r.ok) throw new Error('save failed'); return true; });
-  }
-  function published(){
-    return get().then(function(d){
-      return d.listings.filter(function(l){ return l && l.status === 'منشور'; });
-    });
-  }
-  return {get:get, save:save, published:published, has:function(){return !!url;}};
+  return {
+    has: function(){ return !!base; },
+    /* الإعلانات المنشورة اللي الموقع بيعرضها */
+    published: function(){
+      if(!base) return Promise.resolve([]);
+      return getJSON(base).then(function(d){ return (d && d.listings) || []; }).catch(function(){ return []; });
+    },
+    /* إرسال إعلان جديد (بيتسجل «منتظر») */
+    submit: function(item){
+      if(!base) return Promise.reject(new Error('no store'));
+      return fetch(base, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(item)})
+        .then(function(r){ return r.json(); })
+        .then(function(d){ if(!d || !d.ok) throw new Error('submit failed'); return d; });
+    },
+    /* الإدارة: كل الإعلانات */
+    adminList: function(key){
+      return getJSON(base + '/admin?k=' + encodeURIComponent(key))
+        .then(function(d){ if(!d || !d.ok) throw new Error('forbidden'); return d.listings || []; });
+    },
+    /* الإدارة: موافقة / رفض / إرجاع للمنتظر */
+    adminSet: function(key, id, action){
+      return fetch(base + '/admin?k=' + encodeURIComponent(key), {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({id:id, action:action})})
+        .then(function(r){ return r.json(); })
+        .then(function(d){ if(!d || !d.ok) throw new Error('action failed'); return d; });
+    }
+  };
 })();

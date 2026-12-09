@@ -255,12 +255,9 @@
       photoLine(files.length)
     ];
     if (window.Hasad && window.Hasad.has()) {
-      var item = {id:'L'+Date.now(), type:picked.textContent.trim(), details:det, name:name, gov:gov,
-                  phone:phone, desc:desc, price:'', unit:'', photos:[], date:new Date().toISOString().slice(0,10), status:'منتظر'};
-      window.Hasad.get().then(function(doc){
-        doc.listings.unshift(item);
-        return window.Hasad.save(doc);
-      }).then(function(){
+      var item = {type:picked.textContent.trim(), details:det, name:name, gov:gov,
+                  phone:phone, desc:desc, price:'', unit:'', photos:[]};
+      window.Hasad.submit(item).then(function(){
         document.getElementById('addform').innerHTML = '<div class="notice" style="background:#e8f5e9;border-color:#bfe0c2"><b style="color:#1b5e20">إعلانك وصل</b><p style="color:#2e5b31">إعلانك هيتراجع، وهينشر على الموقع بعد الموافقة. الصور ابعتها على واتساب وبتنزل مع الإعلان.</p><a class="btn" href="https://wa.me/' + WA + '" style="display:inline-block;margin-top:8px">ابعت الصور على واتساب</a></div>';
         window.scrollTo({top:0, behavior:'smooth'});
       }).catch(function(){
