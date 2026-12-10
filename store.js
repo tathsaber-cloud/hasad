@@ -70,17 +70,6 @@ window.Hasad = (function(){
       return getJSON(base + '/api/mine?phone=' + encodeURIComponent(phone))
         .then(function(d){ return (d && d.listings) || []; })
         .catch(function(){ return []; });
-    },
-    /* الإدارة: كل الإعلانات */
-    adminList: function(key){
-      return getJSON(base + '/admin?k=' + encodeURIComponent(key))
-        .then(function(d){ if(!d || !d.ok) throw new Error('forbidden'); return d.listings || []; });
-    },
-    /* الإدارة: موافقة / رفض / إرجاع للمنتظر */
-    adminSet: function(key, id, action){
-      return fetch(base + '/admin?k=' + encodeURIComponent(key), {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({id:id, action:action})})
-        .then(function(r){ return r.json(); })
-        .then(function(d){ if(!d || !d.ok) throw new Error('action failed'); return d; });
     }
   };
 })();
